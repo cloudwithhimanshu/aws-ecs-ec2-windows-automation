@@ -85,6 +85,23 @@ The architecture follows this workflow:
 - Windows Containers
 - .NET Framework
 
+## Repository Structure
+
+```text
+windows-ecs-ec2-automation/
+│
+├── README.md
+│
+├── scripts/
+│   └── Windows-ECS-EC2-Bootstrap.ps1
+│
+├── diagrams/
+│   └── ecs-ec2-architecture.png
+│
+└── docs/
+    └── prerequisites.md
+```
+
 ## Prerequisites
 
 Before executing the automation, ensure the following:
@@ -140,6 +157,12 @@ Test-ADServiceAccount -Identity "YOUR-GMSA-ACCOUNT"
 
 ```powershell
 Get-ChildItem "C:\ProgramData\Docker\CredentialSpecs"
+```
+
+**Review automation logs:**
+
+```powershell
+Get-Content "C:\AutomationLogs\bootstrap.log" -Tail 50
 ```
 
 ## Benefits
